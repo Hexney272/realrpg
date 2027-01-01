@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="hu">
+<head><meta charset="utf-8"><title>RealRPG</title><link rel="stylesheet" href="hud.css"><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="inventory.css"><link rel="stylesheet" href="karakter.css"><link rel="stylesheet" href="nagylap.css"><link rel="stylesheet" href="frakcio.css"><link rel="stylesheet" href="muhely.css"><link rel="stylesheet" href="horgaszat.css"><link rel="stylesheet" href="kamion.css"><link rel="stylesheet" href="admin.css"></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="naplemente" gradientUnits="userSpaceOnUse" x1="40" y1="190" x2="220" y2="190"><stop offset="0" stop-color="#c44be0"/><stop offset=".45" stop-color="#ff4f8b"/><stop offset="1" stop-color="#ffa14e"/></linearGradient>
+  <symbol id="i-elet" viewBox="0 0 24 24"><path d="M12 21C6.300 16.800 2 13.100 2 8.300 2 5 4.500 2.800 7.300 2.800c1.900 0 3.600 1 4.700 2.700 1.100-1.700 2.800-2.700 4.700-2.700C19.500 2.800 22 5 22 8.300c0 4.800-4.300 8.500-10 12.700z"/></symbol>
+  <symbol id="i-pancel" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M5.800 2h3.600c.2 2.200 1.200 3.400 2.600 3.400s2.400-1.200 2.600-3.400h3.600c0 3.100.8 5.400 2.800 7v10.500c0 1.400-1.100 2.500-2.500 2.500h-13A2.500 2.500 0 0 1 3 19.500V9c2-1.600 2.800-3.900 2.800-7zM7 10.500v4.300h10v-4.300z"/></symbol>
+  <symbol id="i-ehseg" viewBox="0 0 24 24"><path d="M3.500 10.500C3.500 6.500 7 4 12 4s8.500 2.500 8.500 6.500zM2.500 14h19M4 17.500h16c0 1.700-1.300 3-3 3H7c-1.700 0-3-1.300-3-3zM9 7.300v.1M12.500 6.500v.1M15.500 7.800v.1"/></symbol>
+  <symbol id="i-szomj" viewBox="0 0 24 24"><path d="M9.500 2.500h5v3l2 3.500v10.500a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2V9l2-3.500zM9.500 5.500h5M7.500 12h9M7.500 17h9"/></symbol>
+  <symbol id="i-ero" viewBox="0 0 24 24"><path d="M14 4.500a1.700 1.700 0 1 0 .01 0M5 10l3.500-2.500 4 .5-2.500 5.500 4 3-1 5M10 13.500 8.500 17 4 18.500M12.500 8l2.500 3.500h4"/></symbol>
+  <symbol id="i-beszed" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v5.500a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3M8.500 21h7"/></symbol>
+  <symbol id="i-kut" viewBox="0 0 24 24"><path d="M4.500 21V5a2 2 0 0 1 2-2H12a2 2 0 0 1 2 2v16M3 21h12.500M7.500 7H11v4H7.500zM14 12h1.500a2 2 0 0 1 2 2v3a1.500 1.500 0 0 0 3 0V9.500L17 6"/></symbol>
+  <symbol id="i-kocsi" viewBox="0 0 24 24"><path d="M3.500 16.500v-4l2.300-5.300A2 2 0 0 1 7.600 6h8.800a2 2 0 0 1 1.800 1.200l2.300 5.300v4zM3.500 12.500h17M6 16.500V19M18 16.500V19"/></symbol>
+  <symbol id="i-fo" viewBox="0 0 24 24"><path d="M9 4a3.200 3.200 0 1 0 .01 0M2.500 20v-1.500a4 4 0 0 1 4-4h5a4 4 0 0 1 4 4V20M16 4.300a3.200 3.200 0 0 1 0 6.100M18 14.700a4 4 0 0 1 3.500 3.900V20"/></symbol>
+  <symbol id="i-munka" viewBox="0 0 24 24"><path d="M5 7.500h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zM9 7.500V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.500M3 12.800h18"/></symbol>
+  <symbol id="i-kp" viewBox="0 0 24 24"><path d="M2.500 6.500h19v11h-19zM12 9.300a2.700 2.700 0 1 0 .01 0M6 10v4M18 10v4"/></symbol>
+  <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3.500 9.500 12 4l8.500 5.500zM6 9.500V17M10 9.500V17M14 9.500V17M18 9.500V17M3.500 20.500h17M4.500 17h15"/></symbol>
+  <symbol id="i-piszkos" viewBox="0 0 24 24"><path d="M9 3h6l-1.500 4h-3zM10 7c-3.500 2-6 5.500-6 9 0 3 2 5 5 5h6c3 0 5-2 5-5 0-3.500-2.500-7-6-9M9.500 12l5 5M14.500 12l-5 5"/></symbol>
+  <symbol id="i-pont" viewBox="0 0 24 24"><path d="m12 3 2.700 5.700 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.8z"/></symbol>
+</defs></svg>
+
+<div id="hud" class="hidden">
+  <section id="server">
+    <div class="logo"><span id="logo1">Real</span><span id="logo2">RPG</span></div>
+    <div class="szerver"><svg class="v"><use href="#i-fo"/></svg><b id="srv-players">0</b><span id="srv-per">/<span id="srv-max"></span></span><span class="id">ID <b id="srv-id">0</b></span></div>
+  </section>
+  <section id="job" class="hidden"><svg class="v"><use href="#i-munka"/></svg><b id="job-nev"></b><span id="job-rang"></span><span id="job-ki" class="hidden">szolgálaton kívül</span></section>
+
+  <section id="money">
+    <div class="penz" data-acc="cash"><span class="pop" id="pop-cash"></span><b id="money-cash">0</b><svg class="v"><use href="#i-kp"/></svg><i></i></div>
+    <div class="penz" data-acc="bank"><span class="pop" id="pop-bank"></span><b id="money-bank">0</b><svg class="v"><use href="#i-bank"/></svg><i></i></div>
+    <div class="penz" data-acc="black"><span class="pop" id="pop-black"></span><b id="money-black">0</b><svg class="v"><use href="#i-piszkos"/></svg><i></i></div>
+    <div class="penz hidden" data-acc="rc" id="sor-rc"><span class="pop" id="pop-rc"></span><b id="money-rc">0</b><svg class="v"><use href="#i-pont"/></svg><i></i></div>
+    <div id="szint" class="hidden"><span><b id="lvl-num">1</b>. szint</span><small id="lvl-xp"></small><div class="szintsav"><div id="lvl-bar"></div></div></div>
+  </section>
+
+  <section id="status">
+    <div class="savok">
+      <div class="sav" data-stat="armor"><svg class="t"><use href="#i-pancel"/></svg><b id="st-armor">0</b><div class="reszek"><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="sav" data-stat="health"><svg class="t"><use href="#i-elet"/></svg><b id="st-health">100</b><div class="teljes"><i></i></div></div>
+    </div>
+    <div class="osz" data-stat="hunger"><div class="cso"><i></i></div><svg class="v"><use href="#i-ehseg"/></svg></div>
+    <div class="osz" data-stat="thirst"><div class="cso"><i></i></div><svg class="v"><use href="#i-szomj"/></svg></div>
+    <div class="osz" data-stat="stamina"><div class="cso"><i></i></div><svg class="v"><use href="#i-ero"/></svg></div>
+    <div class="osz hidden" id="beszed"><svg class="v"><use href="#i-beszed"/></svg></div>
+  </section>
+
+  <section id="vehicle" class="hidden">
+    <div class="ora">
+      <svg viewBox="0 0 260 232" id="ora"></svg>
+      <div class="szamlap"><span id="veh-gear" class="hidden"></span><b id="veh-speed">0</b><small id="veh-unit">km/h</small></div>
+      <svg class="v kut"><use href="#i-kut"/></svg><svg class="v kocsi"><use href="#i-kocsi"/></svg>
+    </div>
+    <div class="lampak" id="lampak"></div>
+  </section>
+
+  <section id="flight" class="hidden">
+    <div class="skala" id="sk-seb"><small>km/h</small><canvas width="150" height="420"></canvas></div>
+    <canvas id="horizont" width="420" height="420"></canvas>
+    <div class="skala" id="sk-mag"><small>magasság, m</small><canvas width="150" height="420"></canvas></div>
+    <div class="oldal"><div class="agl" id="agl"><small>talajig</small><b id="agl-v">0</b></div><div class="agl"><small>irány</small><b id="irany">0°</b></div></div>
+    <div class="lampak" id="lampak2"></div>
+  </section>
+</div>
+<div id="utes"></div>
+
+<div id="ui">
+  <div id="munka" class="el"><div id="nyil"><svg viewBox="0 0 24 24"><path d="M12 2l7 19-7-4.500L5 21z"/></svg></div><div><b id="m-cim"></b><span id="m-tav"></span></div><span id="m-hol"></span></div>
+  <div id="uzenetek"></div>
+  <div id="jelek"></div>
+  <div id="tipp" class="el"><kbd></kbd><span></span></div>
+  <div id="csik" class="el"><span></span><em></em><div><i></i></div></div>
+  <div id="igazolvany" class="el"></div>
+  <div id="kerdes" class="el"><p></p><button type="button" data-v="1"><kbd></kbd>Elfogadom</button><button type="button" data-v="0"><kbd></kbd>Nem</button></div>
+  <div id="halal" class="el"><h1>Eszméletlen vagy</h1><p id="h-ido"></p><p id="h-ar"></p></div>
+
+  <main id="lap" class="el"></main>
+
+  <main id="kamion" class="el"></main>
+  <main id="admin" class="el"></main>
+  <main id="tablet" class="el"></main>
+  <main id="muhely" class="el"></main>
+  <main id="horgasz" class="el"></main>
+  <main id="kincs" class="el"></main>
+  <div id="horg" class="el"><div id="uszo"></div><div id="hharc" class="el"></div><div id="hfogas" class="el"></div></div>
+  <div id="hverseny" class="el"></div>
+  <div id="jatek" class="el"><div class="palya"><i></i><b></b></div><p><kbd></kbd><span></span></p></div>
+  <div id="hivas" class="el"></div>
+  <div id="borton" class="el"><b></b><span></span></div>
+  <div id="adminsav" class="el"></div>
+  <div id="kozlemeny" class="el"></div>
+
+  <main id="reg" class="el">
+    <form autocomplete="off">
+      <header><h1>Új élet Leonidában</h1><p>Vice City várja az érkezőket</p></header>
+      <label>Neved<input name="nev" maxlength="28" placeholder="Kovács Máté" spellcheck="false"><em></em></label>
+      <label>Születési dátum<span class="datum"><input name="ev" inputmode="numeric" maxlength="4" placeholder="1998"><input name="ho" inputmode="numeric" maxlength="2" placeholder="05"><input name="nap" inputmode="numeric" maxlength="2" placeholder="21"></span><em data-m="szul"></em></label>
+      <fieldset><legend>Nem</legend><button type="button" data-nem="ferfi">Férfi</button><button type="button" data-nem="no">Nő</button><em data-m="nem"></em></fieldset>
+      <p class="tudni">Ezen a néven ismer majd mindenki a városban. Később nem tudod átírni.</p>
+      <footer><button class="fo" type="submit">Tovább a kinézethez</button></footer>
+    </form>
+    <div id="elo"></div>
+  </main>
+</div>
+<!-- Karakterkészítő: az XEL karakterképernyőjéből (LGPL-3.0-or-later), a RealRPG-hez átírva -->
+<main id="creator" hidden>
+  <div id="stage"></div>
+  <nav id="rail"></nav>
+  <section id="tray">
+    <header><h1 id="title"></h1><span id="count"></span></header>
+    <div id="tabs" role="tablist"></div>
+    <div id="chips"></div>
+    <div id="scroll"></div>
+    <div id="extras"></div>
+  </section>
+  <aside id="sheet">
+    <header><h2 id="who"></h2><span id="sub"></span></header>
+    <ul id="chosen"></ul>
+    <div id="tools"></div>
+    <p id="note" role="alert" hidden></p>
+    <button id="done"></button>
+    <button id="leave" hidden></button>
+  </aside>
+  <div id="hints"></div>
+  <div id="wait" role="status" aria-live="polite" hidden></div>
+</main>
+<script src="hud.js"></script><script src="ov.js"></script><script src="app.js"></script><script src="kamion.js"></script><script src="admin.js"></script><script src="frakcio.js"></script><script src="tuning-adat.js"></script><script src="muhely.js"></script><script src="horgharc.js"></script><script src="horgaszat.js"></script><script src="inventory.js"></script><script src="karakter-ikonok.js"></script><script src="karakter.js"></script>
+</body></html>

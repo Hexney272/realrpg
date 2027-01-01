@@ -1,0 +1,108 @@
+@font-face{font-family:Barlow;font-style:italic;font-weight:800;src:url(fonts/barlow-condensed-latin-800-italic.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-style:italic;font-weight:800;src:url(fonts/barlow-condensed-latin-ext-800-italic.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF}
+@font-face{font-family:Barlow;font-weight:400;src:url(fonts/barlow-condensed-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:500;src:url(fonts/barlow-condensed-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:600;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:400;src:url(fonts/barlow-condensed-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF}
+@font-face{font-family:Barlow;font-weight:500;src:url(fonts/barlow-condensed-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF}
+@font-face{font-family:Barlow;font-weight:600;src:url(fonts/barlow-condensed-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF}
+:root{--logo:#f5c451;--muszer:#ff5c8f;--green:#3fd6c6;--blue:#ff7ba5;--gold:#ffd166;--red:#ff5a4f;--feher:#fff6ef;--lap:rgb(42 18 51/.66)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:min(1.48148vh,.83333vw)}
+html,body{height:100%;overflow:hidden;background:transparent;user-select:none}
+#hud{position:absolute;inset:0;color:var(--feher);font:500 19px/1.1 Barlow,sans-serif;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px rgb(0 0 0/.9);transition:opacity .25s}
+#hud.hidden{opacity:0}
+#hud .hidden,#hud.x{display:none!important}
+#hud section{position:absolute}
+#hud b,#ui b{font-weight:600}
+svg.v{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;filter:drop-shadow(0 1px 2px rgb(0 0 0/.8))}
+svg.t{fill:currentColor;flex:none;filter:drop-shadow(0 1px 2px rgb(0 0 0/.8))}
+
+/* Bal felül: szerver, munka */
+#server{top:18px;left:22px;display:flex;align-items:baseline;gap:16px}
+.logo{font:italic 800 36px/1 Barlow,sans-serif}
+#logo2{color:var(--logo)}
+.szerver{display:flex;align-items:baseline;font-size:20px}
+.szerver svg{width:19px;height:19px;align-self:center;margin-right:6px}
+#srv-per,.id{color:rgb(241 243 242/.7)}
+.id{margin-left:14px}.id b{color:var(--feher)}
+#job{top:56px;left:22px;display:flex;align-items:center;gap:8px;font-size:21px}
+#job svg{width:20px;height:20px;color:var(--logo)}
+#job-rang{color:rgb(241 243 242/.8)}
+#job-ki{color:var(--red);font-size:17px}
+
+/* Jobb felül: pénz, a színe egy vékony csík a szélén */
+#money{top:var(--penz-fent,70px);right:var(--penz-jobb,18px);display:flex;flex-direction:column;align-items:flex-end;gap:7px}
+.penz{--c:var(--green);position:relative;display:flex;align-items:center;gap:10px;font:italic 800 29px/1 Barlow,sans-serif;height:30px}
+.penz svg{width:21px;height:21px;color:rgb(241 243 242/.8)}
+.penz i{width:4px;height:24px;border-radius:2px;background:var(--c);box-shadow:0 0 9px var(--c)}
+.penz[data-acc=bank]{--c:var(--blue)}.penz[data-acc=black]{--c:#b07cff}.penz[data-acc=rc]{--c:var(--logo)}
+.pop{position:absolute;right:calc(100% + 14px);font-weight:600;font-size:21px;opacity:0;white-space:nowrap}
+.pop.fel{color:var(--green)}.pop.le{color:var(--red)}
+#szint{display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:baseline;width:190px;margin-top:4px;font-size:19px}
+#szint small{font-size:16px;color:rgb(241 243 242/.75)}
+.szintsav{grid-column:1/3;height:4px;margin-top:5px;border-radius:2px;background:rgb(0 0 0/.5)}
+#lvl-bar{height:100%;width:0;border-radius:2px;background:var(--logo);transition:width .4s}
+
+/* Bal alul: élet és páncél sávban, a többi vékony oszlopban */
+#status{left:var(--status-bal,22px);bottom:var(--status-lent,250px);display:flex;align-items:flex-end;gap:15px}
+.savok{display:flex;flex-direction:column;gap:9px;margin-right:4px}
+.sav{display:grid;grid-template-columns:20px 38px 262px;align-items:center;column-gap:7px;color:var(--c)}
+.sav svg{width:19px;height:19px;color:var(--feher)}
+.sav b{font-style:italic;font-weight:800;font-size:25px;line-height:1;text-align:right;padding-right:3px}
+.teljes,.reszek i{background:var(--lap);border-radius:3px;overflow:hidden}
+.teljes{height:13px;overflow:visible}
+.teljes i{display:block;height:100%;width:calc(var(--p,100)*1%);border-radius:3px;background:var(--c);box-shadow:0 0 14px color-mix(in srgb,var(--c) 65%,transparent);transition:width .3s}
+.reszek{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.reszek i{height:9px;overflow:visible;position:relative}
+.reszek i::after{content:"";position:absolute;inset:0;width:calc(var(--t,0)*100%);border-radius:3px;background:var(--c);transition:width .3s}
+.reszek i.van::after{box-shadow:0 0 10px color-mix(in srgb,var(--c) 65%,transparent)}
+.osz{display:flex;align-items:flex-end;gap:7px}
+.osz svg{width:27px;height:27px;margin-bottom:2px;color:rgb(241 243 242/.88)}
+.cso{position:relative;width:5px;height:38px;border-radius:3px;background:var(--lap)}
+.cso i{position:absolute;inset:auto 0 0 0;height:calc(var(--p,100)*1%);border-radius:3px;background:var(--c);box-shadow:0 0 10px var(--c);transition:height .3s}
+.keves{animation:pislog .9s ease-in-out infinite}
+.osz.keves svg{color:var(--red)}
+@keyframes pislog{50%{opacity:.45}}
+#beszed svg{opacity:.45}#beszed.szol svg{opacity:1;color:var(--c)}
+
+/* Jobb alul: óra */
+#vehicle{right:var(--jarmu-jobb,22px);bottom:var(--jarmu-lent,24px);width:290px}
+.ora{position:relative}
+#ora{display:block;width:100%;overflow:visible}
+#ora .alap{fill:none;stroke:rgb(42 18 51/.72);stroke-linecap:round}
+#ora .iv{fill:none;stroke:var(--k,url(#naplemente));stroke-linecap:butt;transition:stroke-dashoffset .09s linear}
+#ora .feny{opacity:.085}
+#ora .hatter{fill:url(#sotet)}
+#ora line{stroke:var(--feher);stroke-width:2.6}
+#ora line.kis{stroke-width:1.4;opacity:.55}
+#ora text{fill:var(--feher);font:500 14px Barlow;text-anchor:middle;dominant-baseline:central;opacity:.85}
+#ora text.el{opacity:1;font-weight:600}
+.szamlap{position:absolute;left:0;right:0;top:35%;text-align:center}
+.szamlap b{display:block;font:italic 800 78px/.86 Barlow,sans-serif}
+.szamlap small{font-size:21px;color:rgb(241 243 242/.8)}
+#veh-gear{position:absolute;left:50%;bottom:-32px;transform:translateX(-50%);font-size:24px;font-weight:600;color:var(--muszer)}
+.ora svg.v{position:absolute;width:20px;height:20px;bottom:15.500%;color:rgb(241 243 242/.85)}
+.ora .kut{left:4.500%}.ora .kocsi{right:4.500%}
+.lampak{display:flex;justify-content:center;gap:18px;font-size:18px;margin-top:-30px;position:relative}
+.lampak span{padding-bottom:5px;border-bottom:3px solid rgb(42 18 51/.72);color:rgb(241 243 242/.75);border-radius:1px}
+.lampak span.jo{border-color:var(--green);color:var(--feher)}
+.lampak span.gond{border-color:#ff9a2e;color:var(--feher)}
+.lampak span.baj{border-color:var(--red);color:var(--feher)}
+
+/* Repülő és helikopter */
+#flight{right:var(--jarmu-jobb,22px);bottom:var(--jarmu-lent,24px);display:grid;grid-template-columns:75px 210px 75px auto;gap:0 14px;align-items:end}
+#flight canvas{display:block}
+#horizont{width:210px;height:210px;border-radius:50%}
+.skala small,.agl small{display:block;font-size:16px;color:rgb(241 243 242/.8);margin-bottom:4px;white-space:nowrap}
+.skala canvas{width:75px;height:210px}
+#sk-mag small{margin-left:-4px}
+.oldal{display:grid;gap:14px;width:66px}
+.agl b{display:block;font-size:27px;color:var(--muszer);background:var(--lap);padding:3px 7px;border-radius:3px}
+#flight .lampak{grid-column:1/4;margin-top:12px}
+
+#utes{position:fixed;inset:0;opacity:0;pointer-events:none;background:radial-gradient(ellipse at center,rgb(60 0 0/0) 25%,rgb(70 4 4/.7) 70%,rgb(12 0 0/.96) 100%)}
+@media (prefers-reduced-motion:reduce){.keves{animation:none}}
+
+/* VI:MP: a páncélt és a fekete pénzt még nem méri semmi, ezért nem látszik */
+.sav[data-stat=armor],.penz[data-acc=black]{display:none}

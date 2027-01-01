@@ -1,0 +1,67 @@
+/* Műhely: oldalsáv, a kocsi mellette látszik */
+#muhely.be{display:grid!important;position:absolute;left:40px;top:40px;bottom:40px;width:520px;grid-template:auto auto 1fr auto/100%;background:var(--ink);border-radius:4px;box-shadow:0 26px 70px rgb(10 2 16/.55)}
+#ui #muhely>header{min-height:104px;padding:20px 26px 14px}
+#muhely header h1{font-size:38px!important}
+#muhely header p{color:#ffd9c4;margin-top:4px}
+#muhely nav{display:flex;flex-wrap:wrap;gap:2px 18px;padding:12px 26px 0;border-bottom:1px solid var(--vonal)}
+#muhely nav button{padding:2px 0 9px;border:0;border-bottom:3px solid transparent;background:none;color:var(--halk);cursor:pointer;font-size:20px}
+#muhely nav button:hover{color:var(--feher)}
+#muhely nav button.ez{color:var(--feher);border-color:var(--rozsa)}
+#muhely nav i{display:inline-block;width:8px;height:8px;margin-left:6px;background:var(--arany);translate:0 -5px}
+.mtest{overflow-y:auto;padding:6px 26px 20px;scrollbar-width:thin;scrollbar-color:var(--vonal) transparent}
+.mvonal{display:grid;grid-template-columns:1fr auto 74px;align-items:baseline;gap:14px;width:100%;padding:12px 0 13px;border:0;border-bottom:1px solid var(--vonal);background:none;text-align:left;cursor:pointer}
+.mvonal b{font-size:22px;font-weight:600}
+.mvonal span{color:var(--halk);font-size:19px;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mvonal em{font-style:normal;text-align:right;color:var(--halk);font-size:19px}
+.mvonal:hover b{color:var(--arany)}
+.mvonal.ny{border-color:transparent}
+.mvonal.valt em,.mvonal.valt span{color:var(--arany)}
+.mopcio{padding:0 0 16px;border-bottom:1px solid var(--vonal)}
+.mopcio h3{margin:12px 0 6px;font-size:18px;font-weight:500;color:var(--halk)}
+.mszinek{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.mszin{aspect-ratio:1;border:2px solid rgb(255 255 255/.14);border-radius:3px;cursor:pointer}
+.mszin:hover{border-color:var(--feher)}
+.mszin.ez{outline:3px solid var(--rozsa);outline-offset:1px}
+.mreszek{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.mresz{padding:7px 13px 8px;border:0;border-radius:3px;background:#34223f;cursor:pointer;font-size:19px}
+.mresz:hover{background:#4b3258}
+.mresz.ez{background:var(--rozsa);color:var(--sotet)!important}
+.mresz em{font-style:normal;margin-left:9px;color:var(--arany)}
+.mresz.ez em{color:inherit}
+.mep{display:flex;align-items:center;gap:18px;padding:22px 0 16px}
+.mep b{font:italic 800 46px/1 Barlow,sans-serif}
+.mep div{flex:1;height:12px;background:var(--ink2);border-radius:2px;overflow:hidden}
+.mep i{display:block;height:100%;background:var(--zold)}
+.mep .kozepes{background:var(--narancs)}
+.mep .rossz{background:var(--piros)}
+.mkapcs{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:16px;width:100%;padding:14px 0 15px;border:0;border-top:1px solid var(--vonal);background:none;text-align:left;cursor:pointer}
+.mkapcs:disabled{opacity:.5;cursor:default}
+.mkapcs>i{width:26px;height:26px;border:2px solid var(--halk);border-radius:3px}
+.mkapcs.be>i{background:var(--rozsa) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.500l4.500 4.500L19 7' fill='none' stroke='%232a0b18' stroke-width='4'/%3E%3C/svg%3E") center/20px no-repeat;border-color:var(--rozsa)}
+.mkapcs b{display:block;font-size:24px;line-height:1.15}
+.mkapcs span span{color:var(--halk);font-size:19px}
+.mkapcs em{font-style:normal;font-size:24px;font-weight:600;color:var(--arany)}
+.mmegj{padding:18px 0;color:var(--halk);border-top:1px solid var(--vonal)}
+#muhely footer{padding:12px 26px 16px;border-top:1px solid var(--vonal);background:#241530}
+.mhiba{color:var(--piros);font-size:19px}
+.mhiba:empty{display:none}
+.mfizet{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.mfizet b{display:block;font:italic 800 42px/1.05 Barlow,sans-serif;color:var(--arany)}
+.mfizet span{color:var(--halk);font-size:18px}
+.mhol{display:flex}
+.mhol button{padding:7px 14px 8px;border:2px solid var(--vonal);background:none;cursor:pointer;text-align:left;line-height:1.1}
+.mhol button+button{margin-left:-2px}
+.mhol button span{display:block;font-size:16px}
+.mhol button.ez{position:relative;border-color:var(--rozsa)}
+.mgombok{display:grid;grid-template-columns:auto 1fr;gap:10px;margin-top:12px}
+.msugo{margin-top:10px;font-size:17px;color:var(--halk)}
+.mfut{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:16px;background:rgb(29 18 38/.93)}
+.mfut b{font:italic 800 34px/1 Barlow,sans-serif}
+.mfut div{width:300px;height:8px;background:var(--vonal);overflow:hidden;border-radius:2px}
+.mfut i{display:block;height:100%;background:var(--rozsa);transform-origin:left;animation:mfut linear forwards}
+@keyframes mfut{from{transform:scaleX(0)}}
+.kkul{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 0 12px;border-bottom:1px solid var(--vonal);color:var(--halk);font-size:19px}
+.kkul button{padding:3px 10px 4px;border:0;border-radius:3px;background:#34223f;cursor:pointer;font-size:19px}
+.kkul button:hover{background:var(--piros);color:var(--sotet)!important}
+.kkul i{margin-left:8px;font-style:normal}
+.frend{font:italic 800 24px/1 Barlow,sans-serif;background:#f3ece4;color:#20272b;border-radius:3px;padding:5px 11px 7px}

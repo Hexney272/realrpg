@@ -1,0 +1,129 @@
+/* Fuvarközpont: ikonsáv balra, mellette a lap */
+#kamion{position:absolute;left:50%;top:50%;translate:-50% -50%;width:1380px;height:800px;background:var(--ink);border-radius:4px;box-shadow:0 26px 70px rgb(10 2 16/.55)}
+#kamion.be{display:grid!important;grid-template:auto 1fr/84px 1fr}
+.ik svg *{fill:none!important}
+.ik svg{display:block;width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#kamion nav{grid-row:1/3;display:flex;flex-direction:column;background:var(--ink2);border-radius:4px 0 0 4px}
+#kamion nav button{position:relative;flex:1;display:grid;place-items:center;border:0;border-left:4px solid transparent;border-right:4px solid transparent;background:none;color:var(--halk);cursor:pointer}
+#kamion nav button:hover{background:#2a1a35;color:var(--feher)}
+#kamion nav button.ez{background:#2a1a35;border-left-color:var(--rozsa);color:var(--arany)}
+#kamion nav button>span:not(.ik){position:absolute;left:88px;z-index:5;padding:8px 15px 9px;border-radius:3px;background:var(--rozsa);color:var(--sotet);font-weight:600;white-space:nowrap;visibility:hidden;pointer-events:none}
+#kamion nav button:is(:hover,:focus-visible)>span{visibility:visible}
+#kamion nav i{position:absolute;right:12px;top:10px;min-width:22px;padding:0 5px 1px;border-radius:3px;background:var(--narancs);color:var(--sotet);font:600 17px/21px Barlow}
+#kamion header{display:flex;align-items:center;justify-content:space-between;padding:18px 28px 17px;background:#2a1233 url(egbolt.svg) right center/auto 100% no-repeat;border-bottom:4px solid var(--rozsa);border-radius:0 4px 0 0}
+#kamion h1{font:italic 800 42px/1 Barlow,sans-serif;color:var(--feher)}
+#kamion header p{color:#ffd9c4;margin-top:7px;font-size:21px}
+#kamion header>div:last-child{text-align:right;background:rgb(29 18 38/.88);border-radius:3px;padding:7px 14px 8px}
+#kamion header b{display:block;font-size:29px;line-height:1.1;color:var(--arany)}
+#kamion header span{font-size:18px}
+.klap{overflow-y:auto;padding:22px 28px 26px;scrollbar-width:thin;scrollbar-color:var(--vonal) transparent}
+.kracs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px}
+.kracs.harom{grid-template-columns:repeat(3,1fr)}
+.kracs.ketto{grid-template-columns:1fr 1fr}
+/* számkártya */
+.kk{--sz:var(--zold);display:block;width:100%;padding:18px 20px;border:0;border-radius:4px;background:#2b1b37;text-align:left}
+.kk.kozep{--sz:var(--narancs)}.kk.rossz{--sz:var(--piros)}.kk.rozsa{--sz:var(--rozsa)}.kk.lila{--sz:#b79bff}
+.kk>div{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.kk>div>div{flex:1;min-width:0}
+.kk b{display:block;font-size:31px;line-height:1.1;font-weight:600;color:var(--sz)}
+.kk span{color:#d9c8da;font-size:19px;line-height:1.2}
+.kk .ik{color:var(--sz)}
+.kk .ik svg{width:42px;height:42px}
+button.kk{cursor:pointer}
+button.kk:hover:enabled{background:#38244a}
+button.kk:disabled{cursor:default}
+.kracs button.kk:disabled{opacity:.45}
+.ksav{display:block;height:7px;margin-top:12px;border-radius:2px;background:var(--ink2);overflow:hidden}
+.ksav i{display:block;height:100%;background:var(--zold)}
+.ksav.kozep i{background:var(--narancs)}.ksav.rossz i{background:var(--piros)}
+.kkepek{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+#ui .kkepek button{position:relative;padding:0;border:0;border-radius:4px;overflow:hidden;cursor:pointer;background:none;aspect-ratio:16/9}
+.kkepek img{width:100%;height:100%;object-fit:cover;display:block}
+.kkepek b{position:absolute;left:0;bottom:0;padding:7px 14px 8px;background:var(--rozsa);color:var(--sotet);font-size:21px}
+.kkepek button:hover b{background:var(--arany)}
+/* listák */
+.kszuro{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
+#ui .kszuro button{padding:6px 14px 7px;border:0;border-radius:3px;background:#34223f;cursor:pointer;font-size:20px}
+#ui .kszuro button:hover{background:#4b3258}
+#ui .kszuro button.ez{background:var(--arany);color:var(--sotet);font-weight:600}
+.kmost{margin-bottom:12px;padding:10px 16px 11px;border-radius:4px;background:#4a2a1c;color:#ffd9b0}
+.klista{list-style:none;margin:0;padding:0}
+.klista li{display:flex;align-items:center;gap:16px;margin-bottom:10px;padding:12px 16px;border-radius:4px;background:#2b1b37}
+.klista li.ez{box-shadow:inset 4px 0 var(--rozsa)}
+.klista li>.ik{color:var(--zold)}
+.klista li.tilt>.ik{color:var(--narancs)}
+.klista li.tilt .knev b,.klista li.tilt .knev div,.klista li.tilt .kjelek{opacity:.55}
+.knev{flex:1;min-width:0}
+.knev b{font-size:24px;line-height:1.15;font-weight:600}
+.knev em{margin-left:10px;padding:1px 9px 2px;border-radius:3px;background:var(--rozsa);color:var(--sotet);font:600 17px Barlow}
+.knev div{display:flex;flex-wrap:wrap;gap:2px 20px;margin-top:3px}
+.knev p{margin-top:3px;color:#ffc58f;font-size:18px}
+.kadat{display:inline-flex;align-items:center;gap:6px;color:#cdb9cf;font-size:19px}
+.kadat .ik svg{width:20px;height:20px}
+.kadat.jo{color:var(--zold)}.kadat.kozep{color:var(--narancs)}.kadat.rossz{color:var(--piros)}
+.kjelek{display:flex;gap:4px}
+.kjel img{display:block;width:42px;height:42px}
+.kido{margin-top:12px;color:var(--halk);font-size:19px}
+.kures{padding:46px 0;text-align:center;color:var(--halk)}
+#ui .kg{padding:9px 18px 10px;border:0;border-radius:3px;background:var(--rozsa);color:var(--sotet);font-weight:600;cursor:pointer;white-space:nowrap}
+#ui .kg:hover{background:#ff86aa}
+#ui .kg.piros{background:var(--piros)}
+#ui .kg.piros:hover{background:#ff8078}
+#ui .kg.sima{background:#4b3258;color:var(--feher)}
+#ui .kg.sima:hover{background:#61426f}
+#ui .kg.szeles{width:100%}
+#ui .kg:disabled{opacity:.38;pointer-events:none}
+#kamion :is(button,select,input):focus-visible{outline:2px solid var(--arany);outline-offset:2px}
+.kkis{width:112px;height:63px;object-fit:cover;border-radius:3px}
+#kamion select{font:inherit;color:var(--feher);background:var(--ink2);border:2px solid var(--vonal);border-radius:3px;padding:7px 10px 8px;width:200px}
+/* képességek */
+.kkep{margin-bottom:12px;padding:14px 18px 16px;border-radius:4px;background:#2b1b37}
+#kamion h3{font-size:24px;font-weight:600;line-height:1.2}
+.klepes{display:flex;align-items:center;margin:14px 0 16px}
+.klepes>i{width:118px;height:6px;background:#5a3f49}
+.klepes>i.van{background:var(--zold)}
+#ui .klepes>:is(span,button){width:44px;height:44px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;font-weight:600;background:var(--narancs);color:var(--sotet)}
+#ui .klepes>span.van{background:var(--zold)}
+#ui .klepes>button{cursor:pointer}
+#ui .klepes>button:hover{background:var(--arany)}
+#ui .klepes>button:disabled{background:#5a3f49;color:#c9b3bb;cursor:default}
+#ui .kle{width:100%;padding:9px 16px 10px;border:0;border-radius:3px;background:#3a2649;text-align:left;cursor:pointer}
+#ui .kle:hover{background:#4b3258}
+.kleiras{padding:12px 16px 2px;color:#d9c8da;font-size:20px}
+.kleiras ol{margin:8px 0 0;padding-left:26px}
+/* szerviz */
+.kszerviz{display:grid;grid-template-columns:330px 1fr;gap:28px;align-items:center;min-height:100%}
+.kszerviz>div:first-child{display:grid;gap:12px}
+.knagy img{display:block;width:100%;border-radius:4px}
+.knagy p{margin-top:10px;color:var(--halk)}
+/* kereskedés */
+.kauto{border-radius:4px;background:#2b1b37;overflow:hidden;padding-bottom:18px}
+.kauto img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.ksor{display:flex;justify-content:space-between;align-items:baseline;margin:0 18px;padding:12px 0 11px;border-bottom:1px solid var(--vonal)}
+.ksor+.ksor{border:0}
+.ksor span{color:var(--halk);font-size:19px}
+.ksor b{font-size:24px;font-weight:600}
+.ksor .ar{color:var(--arany);font-size:28px}
+.kmid{display:flex;justify-content:space-between;padding:12px 18px 13px;background:#3a2649;margin-bottom:16px}
+#ui .kauto .kg.szeles{width:calc(100% - 36px);margin:0 18px}
+/* emberek */
+.kember{padding:22px 20px 18px;border-radius:4px;background:#2b1b37;text-align:center}
+.karc{display:grid;place-items:center;width:96px;height:96px;margin:0 auto 12px;border-radius:50%;border:3px solid var(--rozsa);border-bottom-color:var(--narancs);border-right-color:var(--narancs);background:var(--ink2);font:italic 800 36px/1 Barlow;color:#ffd9c4}
+.karc.kicsi{width:54px;height:54px;margin:0;font-size:21px}
+.kember p{color:var(--halk);font-size:18px;line-height:1.3}
+.kember hr{border:0;border-top:1px solid var(--vonal);margin:12px 0 10px}
+.kszint{display:flex;gap:5px;list-style:none;margin:4px 0 9px;padding:0}
+.kszint li{flex:1;height:5px;border-radius:1px;background:var(--ink2)}
+.kszint li.van{background:var(--zold)}
+.kember .kg{margin-top:8px}
+/* bank */
+.kgombok{display:flex;gap:8px;margin:10px 0 8px}
+#ui .kk input{margin:0}
+#kamion .kalcim{margin:18px 0 10px}
+.kkerdes{position:absolute;inset:0;z-index:9;display:grid;place-items:center;background:rgb(18 10 24/.78);border-radius:4px}
+.kkerdes>div{width:460px;padding:30px 34px 28px;border-radius:4px;background:#2b1b37;text-align:center;box-shadow:0 20px 60px rgb(10 2 16/.6)}
+.kkerdes .ik{display:grid;place-items:center;color:var(--piros)}
+.kkerdes .ik svg{width:74px;height:74px}
+.kkerdes h2{font:italic 800 34px/1.1 Barlow,sans-serif;margin:14px 0 8px;color:var(--feher)}
+.kkerdes p{color:#d9c8da}
+.kkerdes>div>div{display:flex;justify-content:center;gap:10px;margin-top:22px}
