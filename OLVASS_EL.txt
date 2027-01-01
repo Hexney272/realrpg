@@ -1,0 +1,136 @@
+RealRPG VI:MP-re, 1.10.0
+=====================
+
+Gombok (Config.billentyu a shared/config.lua fájlban)
+  TAB  inventory    1-5  gyorssáv    E  használat (bolt, bank, garázs, munka)
+  L    autó zárása  M    motor       B  biztonsági öv      Y / X  válasz egy kérdésre
+  F4   segélyhívó, szolgálatban a tablet      U  kéz fel      X  közben: abbahagyja, amit csinál
+
+Inventory
+  Húzás: áthelyezés, a jobb oldalra húzva a földre kerül, a gyorssávra húzva 1-5 gomb. Shift + húzás: a fele.
+  Jobb gomb: használat, átadás, felosztás, megsemmisítés. Shift + kattintás: a földre vagy vissza.
+  Bal oldalt az öltözék: egy kattintás leveszi vagy felveszi a ruhadarabot.
+  A fegyver tárgy: használat vagy a gyorssáv gombja veszi elő és rakja el. A játék saját fegyverkereke ki van kapcsolva.
+
+Fuvarközpont (kamion jel a térképen, hat telephely; E a helyszínen)
+  Gyorsmunkák: a központ ad kamiont. Fuvarok: saját kamionnal, többet fizetnek. A díj a cég számlájára megy.
+  Három nyerges vontató és hétféle pótkocsi: dobozos, ponyvás, platós, tartályos, konténeres, billenős, grillkocsi.
+  Indulás után a játék saját útvonala mutatja a célt a radaron és a térképen.
+  Pótkocsi: magától rákerül. Ha lejön, állj elé és E. A célnál állj meg a jelölt helyen, és E.
+  A sérült rakományért kevesebb jár. Sürgős fuvarnál időre kell odaérni.
+  /fuvarvege   leadja a fuvart; ha bérelt kamionod maradt kint, még egyszer beírva elviteti
+  Kamion leadása: állj vele bármelyik telephelyre, és E. Ilyenkor elmenti az állapotát.
+  Beállítások: shared/kamion.lua (díjak, kamionok, rakományok, képességek, hitelek, sofőrök, célpontok)
+
+Szolgálatok (rendőrség, mentők)
+  Kinevezés: admin menü, játékos, Szolgálat; vagy /frakcio 1 rendor 6   (rendor 1-6, mento 1-5, nincs). Onnan a főnök maga vesz fel embert.
+  Szolgálatba állás: rendőrség bármelyik őrsön, mentő bármelyik klinikán, E. Ott van a felszerelés és a szolgálati jármű is.
+  Tablet (F4): hívások, közelben állók (bilincs, kísérés, autóba, motozás, büntetés, ellátás), körözések, bírságok, börtön, csapat.
+  Kísérés közben E: elengedi, autó mellett beülteti, mentős a klinikánál átadja.
+  Segélyhívás: F4, vagy /112 szöveg, /112 mentő szöveg
+  Eszméletlenül: ha van mentős szolgálatban, 5 percig vár rá (1 perc után feladható). Ha nincs, 20 másodperc után klinika.
+  /szabadit 3   kiengedi a börtönből
+
+Csomagtartó, kesztyűtartó
+  Csomagtartó: állj a kocsi mögé, E. Csak nyitott autónál. A jobb oldal ilyenkor a csomagtartót mutatja; az ablakon kívülre húzva a földre kerül.
+  Kesztyűtartó: elöl ülve TAB. A saját autódban minden megmarad, a forgalom autóiban nem.
+
+Autószerelő (15 valódi műhely)
+  Kocsival: javítás, mosás, tuning. Felpróbálni ingyen lehet, élőben látszik a kocsin; amit nem fizetsz ki, visszakerül.
+  Gyalog: a garázsodban álló törött autót elhozatja és megjavítja.
+  Csak kifizetett tuning marad meg. Árak: shared/muhely.lua
+
+Parkolás, kulcsok, lefoglalás
+  Az autó ott marad, ahol leállítottad, szerverújraindítás után is, bezárva. A garázslapon a "Hol van?" megmutatja.
+  Ha hosszú ideje nem járt arra senki, a játék akkor rakja ki újra, amikor valaki a közelébe ér.
+  A teljesen tönkrement vagy vízbe esett autó a garázsba kerül.
+  /kulcsok   pótkulcs a melletted állónak, visszavétel. A kulcsos nyithatja, vezetheti, beállíthatja és tuningolhatja; eladni nem tudja.
+  Rendőr: tablet, Járművek. Rendszám lekérése, lefoglalás; a gazdája az őrsön váltja ki. Díjak: Config.lefoglalas
+
+Garázs
+  A saját autó mindent megőriz: horpadás, motor, kaszni, leszakadt ajtó, defekt, betört ablak, kosz, festés, tuning, benzin, csomagtartó.
+  A sérült autó sérülten jön ki, vontatásnál és szerverújraindítás után is. Javítani javítókészlettel lehet.
+
+Nyomozás (rendőrség)
+  Lövés után hüvely, sérülés után vér, rablás után ujjlenyomat marad 40 percig. Csak szolgálatban látszanak, E gyűjti be őket.
+  Az őrsön leadva két perc múlva a tablet Nyomok lapján az eredmény. A boltban vett fegyver a vevő nevén van; vér és lenyomat annál ad nevet, akit már bírságoltatok vagy köröztek.
+  Amit lefoglaltok, az őrs Bizonyítékraktárába kerül.
+  Beállítás: Config.tarolo és Config.nyom
+
+Alvilág (minden rendszernek saját blokkja van: shared/illegal.lua)
+  Boltrablás: fegyverrel célozz az eladóra. Kassza feszítővassal vagy anélkül, széf számzárral (nyilak, görgő, Enter). Maszk nélkül a kamera felismer.
+  /pult   (admin) a boltnál állva: ide kerül az eladó, a pult, a kassza és a széf, arra nézve, amerre te. Megmarad.
+  minRendor = 0: rendőr nélkül is lehet rabolni, hogy egyedül kipróbálhasd. Éles szerveren írd 2-re.
+  Termesztés: cserép, locsolókanna, tápoldat, munkaasztal a Gazdaboltban; mag a csempésznél. A cserepet a táskából használva ülteted el.
+  Csempész és vevők: vándorolnak. A mosodákban lehet megkérdezni, hol vannak. A fekete pénzt is ott mossák.
+  Minden lépés naplózva: admin menü, Napló, Bűncselekmények.
+
+Chat
+  sima szöveg: a közelben állók hallják
+  /me  /do  /s kiáltás  /w suttogás  /b karakteren kívül  /hud ki-be
+
+Első admin
+  Lépj be a játékba, majd a SZERVER ABLAKÁBA írd:   rradmin 1        (1 = a játékosszámod)
+
+Admin menü: F1 (vagy /admin)
+  Játékosok (odamegy, idehoz, megfigyel, fagyaszt, gyógyít, pénz, tárgy, kirúg, kitilt), járművek, helyek, idő, időjárás, közlemény, napló.
+  PAGE UP    noclip: W A S D a kamera irányába, SPACE fel, CTRL le, SHIFT gyors, ALT lassú. Autóban ülve az autóval együtt megy.
+  PAGE DOWN  a térképen kitett jelöléshez visz (autóval együtt)
+  Átállítani: Config.adminBillentyu
+
+Admin parancsok (a játék chatjében)
+  /noclip   /tpm (a jelöléshez)   /vissza (ahol előtte voltál)   /tp 100 200 [30]   /menj 3   /hozd 3   /visszavisz 3
+  /lathatatlan   /halhatatlan   /megfigyel 3   /fagyaszt 3   /gyogyit 3
+  /auto sultan   /javit   /torolauto   /pottest tartaly (pótkocsi próba)
+  /adpenz 1 5000 bank   /elpenz 1 5000 bank   /adtargy 1 burger 5   /targyak pisz
+  /kirug 3 indok   /tilt 3 7 indok (7 nap; 0 = végleges)   /felold Kovács Máté
+  /kozlemeny szöveg   /ido 21:30   /idojaras am_rain
+  /helyek  vagy  /helyek bank   a legközelebbi helyek azonosítója          /tphely bank_ocean_beach   odavisz
+  /hely                         a legközelebbi hely mostantól pontosan ott van, ahol állsz (azonnal él, megmarad)
+  /hely kezdohely               az új játékosok érkezési helye             /karakter 1   karakterkészítő
+
+Helyek
+  A boltok, bankok, kutak, klinikák, garázsok és kereskedések Leonida valódi pontjain vannak (shared/leonida.lua).
+  A térképes pont az épület közepe, ezért ezek 22 méterről is használhatók. A /hely után elég közel kell állni.
+
+Karakterkészítő
+  Az arc, a haj és a szakáll egy valódi járókelőé; a Másik arc gomb újat sorsol ugyanabból a típusból.
+  Az emberek listája: shared/emberek.lua, a modell nevével bővíthető.
+
+Nyilvános szerver előtt
+  shared/config.lua, fegyver.atvesz = false: így senki nem hozza be a saját mentésének fegyvereit.
+
+HORGÁSZAT
+  Horgászközpont (hat kikötőben): bot, csali, felszerelés, megbízások, merülés, csónakbérlés, képességek, halhatározó, verseny. A halat a Halpiac veszi át (öt helyen).
+  Vedd elő a botot az inventoryból, fordulj a víz felé, E. Kapásnál kattints. Fárasztás: egeret nyomva tartva tekersz, ha a hal kirohan, engedd el. ESC: abbahagyod.
+  Minden vízparton megy, csónakról is. Tenger, folyó, tó, mocsár: mindegyikben más halak élnek. A mocsár határai: Horgasz.mocsar
+  Védett halat csak a feketepiac vesz át, és a rendőr megtalálja motozáskor.
+  Kincsesláda: horgászás közben ritkán, merülésnél gyakrabban kerül elő. Az inventoryból használva nyílik. Esélyek és tartalom: Horgasz.ladak
+  Merülés előtt vedd fel a búvárfelszerelést az inventoryból. Csónakban állva E: horgony.
+  Verseny minden nap 12:00, 18:00 és 21:30 a szerver órája szerint. Azonnali indítás (admin): /horgaszverseny
+  Minden szám: shared/horgaszat.lua
+
+GAZDASÁG
+  Egy helyen állítható: shared/gazdasag.lua. Fizetések szorzója, fekete pénz szorzója, gépjárműadó, tétlenségi idő, rablás zsákmánya a rendőrök száma szerint.
+  Az egyes árak a saját fájljukban vannak: config.lua (munkák, boltok, benzin), kamion.lua, frakcio.lua (fizetés, bírság), illegal.lua, muhely.lua, autok.lua
+  Gépjárműadó: minden játékban töltött óra után a kocsik vételárának 0,15 százaléka, a bankszámláról. Mínuszba nem visz.
+  Aki 10 perce nem mozdult, annak nem jár fizetés és segély, és a sofőrjei sem hoznak.
+  Javítókészlet: csak motor és gumi, hogy eljuss a műhelyig. A karosszériát a műhely javítja, drágább autót drágábban.
+  Admin menü, Gazdaság lap: mennyi pénz van a városban, és az elmúlt hét napban miből jött és hová ment el.
+  Ha a tiszta pénz többlete hétről hétre nagy, vedd lejjebb a szorzót 0.05-tel vagy emeld az adót.
+
+Beállítások: shared/config.lua (árak, helyek, munkák), shared/targyak.lua, shared/autok.lua, shared/frakcio.lua (rangok, fizetés, Btk), shared/illegal.lua
+Módosítás után a szerver ablakában:  restart realrpg
+
+Adatok: vimp.db a server.cfg mellett. Ezt mentsd, ha biztonsági mentést akarsz.
+
+Források
+  Horgászat: az lc_fishing_simulator (LixeiroCharmoso) működése alapján, újraírva. A halak és a felszerelés képei abból a csomagból valók, a nyilvános használatukhoz annak a licence kell.
+  Fuvarközpont: a truck_logistics script alapján, újraírva. A veszélyes áru táblái abból a csomagból valók.
+  Emberek és ruhák listája: ACDevkit/Kerosene (MIT). Karakterkészítő: az XEL framework xel_character része (github.com/xel-framework/xel), LGPL-3.0-or-later, átírva.
+    Ide tartozik: shared/kinezet*.lua, html/karakter*.js, html/karakter.css, html/sheets. A licenc: html/LICENSE-XEL.txt
+  GTA VI járműképek: © Rockstar Games. Gyűjtötte: GTA Wiki, GTABase; kivágás: github.com/magical-messi10/GTA6-Vehicles.
+    Csere: html/kamion/<név>.webp (16:9) és html/jarmu/<név>.webp (átlátszó háttér).
+  Tuning nevei, színei, helyei: XEL framework, xel_mechanic (LGPL-3.0-or-later), átalakítva: shared/muhely.lua, html/tuning-adat.js
+  Helyek és címek: GTA VI Landmarks Data (CC BY 4.0), gtadb.org és közreműködői.
+  Autómodellek: Kerosene (MIT). Betűtípus: Barlow Condensed (OFL). Ikonok: Tabler (MIT).

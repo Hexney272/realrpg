@@ -1,0 +1,68 @@
+-- Megvehető autók. modell: a GTA VI modell 64 bites kulcsa hexában.
+-- A modellek listája a Kerosene projektből való (github.com/ACDevkit/Kerosene, MIT licenc), az XEL válogatása alapján.
+Autok = {
+    { fajta = 'Személyautó', lista = {
+        { nev = 'Emperor', modell = '8db3b5e206eaca67', ar = 6500 },
+        { nev = 'Primo', modell = '334a71c4c0f2e29e', ar = 8500 },
+        { nev = 'Blista 2', modell = '2c2aed8cdc208c27', ar = 9500 },
+        { nev = 'Stanier', modell = '72373068d9e0599e', ar = 11000 },
+        { nev = 'Intruder', modell = 'f859babfba9680c7', ar = 13000 },
+        { nev = 'Futo', modell = '4c4015feb328af2c', ar = 14500 },
+        { nev = 'Asterope 2', modell = '3e06c57806fdecd2', ar = 18000 },
+        { nev = 'Sultan', modell = '17e47fd641c94862', ar = 27000 },
+        { nev = 'Tailgater 2', modell = '973e6181f0d879dd', ar = 52000 },
+    } },
+    { fajta = 'SUV és pickup', lista = {
+        { nev = 'Rebel', modell = 'e6d023b848f1a02c', ar = 12000 },
+        { nev = 'Bobcat XL', modell = '5003005b5d442414', ar = 19000 },
+        { nev = 'Bison', modell = '81bdc927ee9c8d03', ar = 22000 },
+        { nev = 'Granger', modell = '1226efafee3cce80', ar = 34000 },
+        { nev = 'Baller 2', modell = 'ac66da55bed1eb5f', ar = 48000 },
+        { nev = 'Cavalcade 3', modell = 'e10ec77986103679', ar = 56000 },
+        { nev = 'Landstalker 2', modell = '0969e976d376e60b', ar = 62000 },
+    } },
+    { fajta = 'Sportautó', lista = {
+        { nev = 'Elegy', modell = 'd3a19cece719c563', ar = 82000 },
+        { nev = 'Banshee', modell = '4892be1f9e76de37', ar = 96000 },
+        { nev = 'Coquette', modell = 'eaaf21f38026627d', ar = 110000 },
+        { nev = 'Comet Retro', modell = 'd13c87879edbae35', ar = 118000 },
+        { nev = 'Jugular', modell = '910b1f8191b0be04', ar = 135000 },
+        { nev = 'Carbonizzare', modell = 'ab50f48174204e80', ar = 145000 },
+    } },
+    { fajta = 'Klasszikus', lista = {
+        { nev = 'Manana', modell = '3ff96578a9e94cce', ar = 24000 },
+        { nev = 'Lasso', modell = 'ebfc100021ce01e2', ar = 38000 },
+        { nev = 'Coquette 2', modell = 'd71b36a1bd18a62c', ar = 125000 },
+        { nev = 'Infernus 2', modell = '541613f9417c82ba', ar = 240000 },
+        { nev = 'Cheetah 2', modell = 'a7f6af9f0637077c', ar = 260000 },
+    } },
+    { fajta = 'Izomautó', lista = {
+        { nev = 'Buccaneer', modell = '5e9e7a5f19dc7a1a', ar = 21000 },
+        { nev = 'Tulip', modell = '3d45e1e69ec09232', ar = 23000 },
+        { nev = 'Stallion', modell = '48ae8b3ad2bcf538', ar = 25000 },
+        { nev = 'Ruiner', modell = 'fd7543f31248ca3a', ar = 27000 },
+        { nev = 'Phoenix', modell = '7d409a35dad5745b', ar = 29000 },
+        { nev = 'Dominator', modell = '01a1ae9ab2380f78', ar = 42000 },
+        { nev = 'Gauntlet 4', modell = '1e4c5b339626c217', ar = 47000 },
+    } },
+    { fajta = 'Terepjáró', lista = {
+        { nev = 'Verus', modell = '4b82320cc5293143', ar = 16000 },
+        { nev = 'Mesa', modell = 'bfb1b6cf400d352a', ar = 28000 },
+        { nev = 'Outlaw', modell = '047f7e807b407545', ar = 33000 },
+        { nev = 'Wastelander', modell = '37bbc46694970469', ar = 45000 },
+    } },
+    { fajta = 'Motor', lista = {
+        { nev = 'Sanchez', modell = '10d323d555ac74db', ar = 7500 },
+        { nev = 'Enduro', modell = 'c63881012176a9d4', ar = 8500 },
+        { nev = 'Manchez', modell = '502184dcceadec47', ar = 11000 },
+        { nev = 'Avarus', modell = '94a0ad092c470c9d', ar = 14000 },
+        { nev = 'Nightblade 2', modell = 'a31effe428b7274c', ar = 19000 },
+        { nev = 'Carbon RS', modell = '736d06980a834213', ar = 26000 },
+    } },
+    { fajta = 'Furgon', lista = {
+        { nev = 'Minivan', modell = 'afb9906d03f76a66', ar = 12000 },
+        { nev = 'Rumpo', modell = 'f1f7ff01f23fe089', ar = 15000 },
+        { nev = 'Speedo', modell = 'fbe64412fd712ce6', ar = 16000 },
+        { nev = 'Burrito', modell = '6d2e53bdc0867be1', ar = 17000 },
+    } },
+}
